@@ -1,0 +1,29 @@
+<div class="flex flex-col gap-6">
+  <app-title main="Tasks" sub="Manage your tasks efficiently."></app-title>
+
+  <div>
+    <input type="text" placeholder="New task title" class="input w-full"
+      (keyup.enter)="addTask($event, $event.target)" />
+  </div>
+  <div class="flex flex-col gap-2">
+    @for (item of tasks.items(); track item.id) {
+      <div class="p-4 border border-zinc-800 rounded-lg flex items-center gap-4">
+        <span [class.line-through]="item.completed" class="flex-1">{{ item.title }}</span>
+        <span
+          [class.bg-green-700]="item.completed"
+          [class.bg-yellow-700]="!item.completed"
+          class="px-4 py-1 rounded-full text-sm">
+          {{ item.completed ? 'Completed' : 'Pending' }}
+        </span>
+        <div>
+          <button (click)="tasks.toggle(item.id)" class="btn btn-secondary mr-2">
+            <mat-icon fontSet="material-symbols-outlined">{{ item.completed ? 'undo' : 'check_circle' }}</mat-icon>
+          </button>
+          <button (click)="tasks.delete(item.id)" class="btn btn-danger">
+            <mat-icon fontSet="material-symbols-outlined">delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

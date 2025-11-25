@@ -1,0 +1,11 @@
+<div>
+  <app-title main="Counter" sub="Counter with Angular example."></app-title>
+  <div class="flex flex-col gap-4">
+    <span class="text-5xl font-black">{{ count() }}</span>
+    <div class="flex gap-3">
+      <button (click)="reset()" class="btn btn-danger">Reset</button>
+      <button (click)="decrement()" class="btn btn-secondary">Decrement</button>
+      <button (click)="increment()" class="btn btn-primary">Increment</button>
+
+  </div>
+</div>
